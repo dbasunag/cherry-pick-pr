@@ -87,7 +87,7 @@ COMMITTER_NAME="${USER_NAME} (Cherry Pick PR Action)"
 author_resp=$(curl -X GET -s -H "${AUTH_HEADER}" -H "${API_HEADER}" \
 	"${URI}/users/${PR_AUTHOR_LOGIN}")
 AUTHOR_NAME=$(echo "$author_resp" | jq -r ".name")
-if [[ "$AUTHOR_NAME" == "null" ]]; then
+if [[ -z "$AUTHOR_NAME" || "$AUTHOR_NAME" == "null" ]]; then
 	AUTHOR_NAME=$PR_AUTHOR_LOGIN
 fi
 AUTHOR_EMAIL=$(echo "$author_resp" | jq -r ".email")

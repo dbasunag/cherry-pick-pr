@@ -147,9 +147,7 @@ if [[ "$AUTHOR_EMAIL" != "$USER_EMAIL" ]]; then
 	TRAILER_ARGS+=(--trailer "Signed-off-by: $DISPLAY_NAME <$USER_EMAIL>")
 fi
 
-COMMIT_MSG=$(git log -1 --format='%B')
-AMENDED_MSG=$(echo "$COMMIT_MSG" | git interpret-trailers "${TRAILER_ARGS[@]}")
-echo "$AMENDED_MSG" | git commit --amend --no-edit -F -
+git log -1 --format='%B' | git interpret-trailers "${TRAILER_ARGS[@]}" | git commit --amend --no-edit -F -
 
 # push back
 git push origindest "$CHERRY_PICK_BRANCH"

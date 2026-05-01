@@ -91,7 +91,7 @@ if [[ -z "$AUTHOR_NAME" || "$AUTHOR_NAME" == "null" ]]; then
 	AUTHOR_NAME=$PR_AUTHOR_LOGIN
 fi
 AUTHOR_EMAIL=$(echo "$author_resp" | jq -r ".email")
-if [[ "$AUTHOR_EMAIL" == "null" ]]; then
+if [[ -z "$AUTHOR_EMAIL" || "$AUTHOR_EMAIL" == "null" ]]; then
 	AUTHOR_EMAIL="$PR_AUTHOR_LOGIN@users.noreply.github.com"
 fi
 
